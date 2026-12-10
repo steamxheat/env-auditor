@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Проверка .env</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Проверка .env</h1>
+  <label for="source">Содержимое файла</label>
+  <textarea id="source" spellcheck="false"></textarea>
+  <button id="sample" type="button">Вставить тестовый .env</button>
+  <button id="check" type="button">Проверить конфиг</button>
+  <button id="generate" type="button">Сформировать .env.example</button>
+
+  <h2>Результат проверки</h2>
+  <p id="summary" role="status">Конфиг ещё не проверен</p>
+  <label for="filter">Показать</label>
+  <select id="filter">
+    <option value="all">Все</option>
+    <option value="errors">Только ошибки</option>
+  </select>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>№ строки</th><th>Ключ</th><th>Значение</th><th>Статус / Описание ошибки</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <h2>.env.example</h2>
+  <pre id="example"></pre>
+  <button id="copy" type="button" disabled>Копировать</button>
+  <button id="download" type="button" disabled>Скачать .env.example</button>
+  <span id="message" role="status"></span>
+</body>
+</html>
